@@ -38,6 +38,7 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 <nav class="toc" aria-label="目次">
   <ol>
     <li><a href="#result">結果</a></li>
+    <li><a href="#prior">先行研究</a></li>
     <li><a href="#notation">記号</a></li>
     <li><a href="#proof">証明</a></li>
     <li><a href="#check">計算の確かめ</a></li>
@@ -85,18 +86,26 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 <figcaption>等号が成り立つ配置（縮尺どおり）。3 本の直線は法線が 120° ずつずれ、中心からの距離はどれも \(d \approx 0.1963\)（破線）。中央の三角形 \(T\) と角の片 \(C_1, C_2, C_3\)（色付き）の面積はどれも \(A^* \approx 0.2003\)、辺の片 \(E_1, E_2, E_3\) の面積はどれも約 \(0.7802\)。</figcaption>
 </figure>
 <p>等号の配置では、中央の三角形と角の片 3 つの面積はどれも \(A^*\) で、辺の片 3 つはそれより大きい。\(d\) を定める式は、中央の三角形（正三角形、内接円の半径 \(d\)、面積 \(3\sqrt3\,d^2\)）と角の片の面積が等しいことをそのまま表している。</p>
-<p>Brown と Godbole [1] は、中心に置いた正三角形の 1 パラメータの族を考え、その族の中でこの交点を求めた。定理は、対称な配置がすべての配置の中で最適であることを示す。7 片をすべて同じ面積にすることはできない [2]。</p>
+<p>Brown と Godbole [1] は、対称な配置の 1 パラメータの族の中で、この値（約 \(0.2\)）をグラフから読み取っていた。定理は、対称な配置がすべての配置の中で最適であることを示す。先行研究は第 2 節にまとめる。</p>
+</section>
+
+<section id="prior" class="prose">
+<h2>2. 先行研究</h2>
+<p>Buck と Buck [2] は、どの凸領域も 3 本の直線で 7 つの等しい面積に分けることはできず、3 本の共点の直線でなら常に 6 つの等しい面積に分けられることを示した。6 等分の主張には Courant と Robbins [3] による連続性の証明がある。Scott は 1990 年にこれを高次元へ一般化した（Roldán-Pensado と Soberón による mass partition の概説 [4] を参照）。</p>
+<p>Steiger、Szegedy、Zhao [5] は、外側の 6 片が等しい面積で中央の三角形の面積が \(z\) となる 3 本の直線の切り方を調べた。向きごとに、そのような切り方はただ 1 つある。そこで引かれている Sholander の定理により、\(z\) は全体の \(1/49\) 以下で、等号は三角形のときに成り立つ。また、中心対称な凸体では \(z = 0\) である。序論では、最小の片をできるだけ最大の片に近づける問題について、三角形が極端な凸体だという予想を述べている。</p>
+<p>Brown と Godbole [1] は、中央の三角形が正三角形で、その中心が円の中心にあると仮定した。これにより配置は 1 パラメータの族になる。この族の中で、分散、平均絶対偏差、最小の片を調べ、最小の片の最大を半径 1 で約 \(0.2\) とグラフから読み取った。この族が最適であることの証明はない。§4 の未解決問題 (ii) は、対称でない切り方も含めたとき、分散を最小にする切り方がなお最適かを問うている。これは分散についての問いで、最小の片についての問いではない。分散の版は開いたままである。</p>
+<p>調べた範囲では、任意の配置について最小の片の最大を求めた証明は見つからなかった。調べたのは arXiv、MathOverflow、Mathematics Stack Exchange、概説 [4]、Buck–Buck を引く研究である。</p>
 </section>
 
 <section id="notation" class="prose">
-<h2>2. 記号</h2>
+<h2>3. 記号</h2>
 <p>3 本の直線が作る三角形を \(\Delta\) とし、頂点を \(v_1, v_2, v_3\)（開円板の中）、内角を \(\alpha_i\)、半周長を \(p\) とする。\(t_i = \alpha_i/2\) とおくと \(t_1 + t_2 + t_3 = \pi/2\) である。中央の三角形を \(T = |\Delta|\)、頂点 \(v_i\) の角の片を \(C_i\) と書く。\(C_i\) は、\(v_i\) での \(\Delta\) と向かい合う対頂角と \(D\) の共通部分である。</p>
 <p>\(b_i\) を、その対頂角の二等分線に沿い \(\Delta\) から離れる向きの単位ベクトルとし、\(D\) の中心を原点として \(x_i = v_i\cdot b_i\) とおく。</p>
 <p>\(-1 \le x \le 1\)、\(0 < t < \pi/2\) に対し、頂点が \((x, 0)\)、軸が \(+x\) の向き、半角が \(t\) の楔と \(D\) の共通部分の面積を \(W(x,t)\) とする。</p>
 </section>
 
 <section id="proof" class="prose">
-<h2>3. 証明</h2>
+<h2>4. 証明</h2>
 
 <h3>段 1（帰着）</h3>
 <p>最小の片は \(\min(T, C_1, C_2, C_3)\) 以下なので、この最小値が \(A^*\) 以下であることを示せばよい。</p>
@@ -136,7 +145,7 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 </section>
 
 <section id="check" class="prose">
-<h2>4. 計算の確かめ</h2>
+<h2>5. 計算の確かめ</h2>
 <p>段 1〜3 と段 6〜8 は初等的である。段 4・段 5 の式と定数は、<a href="https://github.com/wand125/problem-solving/tree/main/disk-three-lines">リポジトリ</a>の台本 2 本で確かめられる。</p>
 <ul>
   <li><code>check_sym.py</code>（SymPy）：\(W_x = -2L\sin t\)、\(W_t = L^2\)、\(f_a''\) の閉じた式を記号計算で確かめる。差はどれも \(0\) に簡約される。</li>
@@ -150,7 +159,10 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 <h3>文献</h3>
 <ol class="refs">
   <li>F. E. Brown and A. P. Godbole, The fair and random maximal division of “pizza”, arXiv:math/0512177 (2005).</li>
-  <li>R. C. Buck and E. F. Buck, Equipartition of convex sets, <em>Math. Mag.</em> 22 (1949).（7 片をすべて同じ面積にすることはできない。）</li>
+  <li>R. C. Buck and E. F. Buck, Equipartition of convex sets, <em>Math. Mag.</em> 22 (1949).</li>
+  <li>R. Courant and H. Robbins, <em>What Is Mathematics?</em>, Oxford University Press, 1941.</li>
+  <li>E. Roldán-Pensado and P. Soberón, A survey of mass partitions, arXiv:2010.00478.</li>
+  <li>W. Steiger, M. Szegedy and J. Zhao, Six-way equipartitioning by three lines in the plane, <em>Proc. Canadian Conference on Computational Geometry (CCCG 2010)</em>.</li>
 </ol>
 </section>
 

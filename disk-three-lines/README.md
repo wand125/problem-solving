@@ -12,7 +12,17 @@ where d = 0.196315152545136384636030160643… is the unique root in (0, 1/2) of
 
 Equality holds only for the symmetric configuration: three lines with normals 120° apart, each at distance d from the center (unique up to rotation and reflection). In that configuration the central triangle and the three corner pieces all have area A*, and the three edge pieces are larger (area 0.7802… each).
 
-Brown and Godbole [1] considered the one-parameter family of centered equilateral configurations and located this crossing numerically. The theorem shows that this symmetric family is optimal among *all* configurations.
+Brown and Godbole [1] read this value, about 0.2, from a graph within a one-parameter family of symmetric configurations. The theorem shows that the symmetric configuration is optimal among *all* configurations.
+
+## Prior work
+
+Buck and Buck [2] showed that no convex region can be cut by three lines into seven pieces of equal area, and that three concurrent lines can always cut it into six pieces of equal area. A continuity proof of the six-piece statement is given by Courant and Robbins [3]. Scott extended the result to higher dimensions in 1990; see the survey of mass partitions by Roldán-Pensado and Soberón [4].
+
+Steiger, Szegedy and Zhao [5] studied cuts by three lines whose six outer pieces have equal area, with a central triangle of area z. For each direction there is exactly one such cut. By a theorem of Sholander, quoted there, z is at most 1/49 of the total area, with equality for triangles, and z = 0 for every centrally symmetric body. In their introduction they conjecture that the triangle is the extreme convex body for the problem of making the smallest piece as close as possible to the largest.
+
+Brown and Godbole [1] assumed that the central triangle is equilateral and centred at the centre of the disk, which leaves a one-parameter family. Within this family they examined the variance, the mean absolute deviation and the smallest piece, and read the largest possible smallest piece, about 0.2 for radius 1, from a graph. They did not prove that this family is optimal. Their open problem (ii) in §4 asks whether the minimum-variance cut is still optimal when non-symmetric cuts are allowed. That question concerns the variance, not the smallest piece; the variance version remains open.
+
+In the sources we searched, we found no proof of the maximum of the smallest piece over arbitrary configurations. The search covered arXiv, MathOverflow, Mathematics Stack Exchange, the survey [4] and work citing Buck and Buck.
 
 ## Proof
 
@@ -83,7 +93,13 @@ The two right-hand sides are exactly the corner area and the triangle area of th
 
 [1] F. E. Brown and A. P. Godbole, *The fair and random maximal division of "pizza"*, arXiv:math/0512177 (2005).
 
-[2] R. C. Buck and E. F. Buck, *Equipartition of convex sets*, Math. Mag. 22 (1949). (Seven equal pieces are impossible.)
+[2] R. C. Buck and E. F. Buck, *Equipartition of convex sets*, Math. Mag. 22 (1949).
+
+[3] R. Courant and H. Robbins, *What Is Mathematics?*, Oxford University Press, 1941.
+
+[4] E. Roldán-Pensado and P. Soberón, *A survey of mass partitions*, arXiv:2010.00478.
+
+[5] W. Steiger, M. Szegedy and J. Zhao, *Six-way equipartitioning by three lines in the plane*, Proc. Canadian Conference on Computational Geometry (CCCG 2010).
 
 ## Credit
 
