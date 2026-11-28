@@ -74,7 +74,6 @@ The two right-hand sides are exactly the corner area and the triangle area of th
   - the sign of f_a'' on a grid;
   - the crossing u = 2d;
   - the value of A*.
-- A Lean 4 formalization is in preparation.
 
 ## References
 
