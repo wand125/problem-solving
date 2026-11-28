@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The fairest cut of a disk by three lines: Paper</title>
+<title>The fairest cut of a disk by three lines: Paper (version 2)</title>
 <meta name="description" content="Proof that the smallest of the seven pieces cut from the unit disk by three lines has area at most 3√3 d², with equality only for the symmetric configuration.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,12 +27,13 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 </div>
 <header>
   <p class="eyebrow">Geometric optimization</p>
-  <h1>The fairest cut of a disk by three lines</h1>
+  <h1>The fairest cut of a disk by three lines: the smallest piece and the variance</h1>
+  <p class="byline">Version 2, 28 November 2026</p>
   <p class="byline">Hiroaki Hosono (wand125), with AI assistance (OpenAI Codex, Anthropic Claude) · November 2026</p>
 </header>
 
 <section class="abstract" aria-label="Abstract">
-  <p><strong>Abstract.</strong> Three lines whose pairwise intersections lie in the open unit disk cut it into seven pieces. We prove that the smallest piece has area at most \(A^* = 3\sqrt3\,d^2 = 0.2002578\ldots\), where \(d\) is an explicit transcendental constant, and that equality holds only for the configuration of three lines with normals \(120^\circ\) apart at distance \(d\) from the centre. The proof is analytic; its symbolic identities and the numerical constants are checked by two short scripts.</p>
+  <p><strong>Abstract.</strong> Three lines whose pairwise intersections lie in the open unit disk cut it into seven pieces. We prove that the smallest piece has area at most \(A^* = 3\sqrt3\,d^2 = 0.2002578\ldots\), where \(d\) is an explicit transcendental constant, and that equality holds only for the configuration of three lines with normals \(120^\circ\) apart at distance \(d\) from the centre. We also prove that every seven-piece cut has \(\sum A_i^2 > \pi^2/6\), so no cut has smaller variance than three diameters at \(60^\circ\). This answers question (ii) of Brown and Godbole. Both proofs are analytic, the numerical constants are checked by interval arithmetic, and both theorems are formalized in Lean 4.</p>
 </section>
 
 <nav class="toc" aria-label="Contents">
@@ -42,6 +43,7 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
     <li><a href="#notation">Notation</a></li>
     <li><a href="#proof">Proof</a></li>
     <li><a href="#check">Checking the computations</a></li>
+    <li><a href="#variance">The variance (Brown–Godbole (ii))</a></li>
     <li><a href="#refs">References</a></li>
   </ol>
 </nav>
@@ -50,7 +52,7 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 <h2>1. The result</h2>
 <p>Three straight lines in general position, with all three intersection points inside the unit disk \(D\), divide \(D\) into seven pieces: a central triangle, three corner pieces (one at each vertex of the triangle, in the vertical angle opposite to it) and three edge pieces. Areas are ordinary areas; the disk has area \(\pi\).</p>
 <div class="stmt">
-  <span class="label">Theorem.</span>
+  <span class="label">Theorem 1.</span>
   <p>The smallest of the seven pieces has area at most</p>
   <div class="math-block">\[ A^* = 3\sqrt3\,d^2 = 0.2002578391774967\ldots, \]</div>
   <div class="math-block">\[ \frac{A^*}{\pi} = 0.0637440499960008\ldots, \]</div>
@@ -86,15 +88,16 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 <figcaption>The equality configuration, drawn to scale. The three lines have normals 120° apart and lie at distance \(d \approx 0.1963\) from the centre (dashed segment). The central triangle \(T\) and the corner pieces \(C_1, C_2, C_3\) (shaded) each have area \(A^* \approx 0.2003\); the edge pieces \(E_1, E_2, E_3\) each have area \(\approx 0.7802\).</figcaption>
 </figure>
 <p>In the equality configuration the central triangle and the three corner pieces all have area \(A^*\), and the three edge pieces are larger. The defining equation of \(d\) says exactly that the central triangle (equilateral, inradius \(d\), area \(3\sqrt3\,d^2\)) and a corner piece have the same area.</p>
-<p>Brown and Godbole [1] read this value, about \(0.2\), from a graph within a one-parameter family of symmetric configurations. The theorem shows that the symmetric configuration is optimal among all configurations. Section 2 describes the earlier work.</p>
+<p>Brown and Godbole [1] read this value, about \(0.2\), from a graph within a one-parameter family of symmetric configurations. Theorem 1 shows that the symmetric configuration is optimal among all configurations. Section 6 proves a second theorem, on the variance of the seven areas. Section 2 describes the earlier work.</p>
 </section>
 
 <section id="prior" class="prose">
 <h2>2. Prior work</h2>
 <p>Buck and Buck [2] showed that no convex region can be cut by three lines into seven pieces of equal area, and that three concurrent lines can always cut it into six pieces of equal area. A continuity proof of the six-piece statement is given by Courant and Robbins [3]. Scott extended the result to higher dimensions in 1990; see the survey of mass partitions by Roldán-Pensado and Soberón [4].</p>
 <p>Steiger, Szegedy and Zhao [5] studied cuts by three lines whose six outer pieces have equal area, with a central triangle of area \(z\). For each direction there is exactly one such cut. By a theorem of Sholander, quoted there, \(z\) is at most \(1/49\) of the total area, with equality for triangles, and \(z = 0\) for every centrally symmetric body. In their introduction they conjecture that the triangle is the extreme convex body for the problem of making the smallest piece as close as possible to the largest.</p>
-<p>Brown and Godbole [1] assumed that the central triangle is equilateral and centred at the centre of the disk, which leaves a one-parameter family. Within this family they examined the variance, the mean absolute deviation and the smallest piece, and read the largest possible smallest piece, about \(0.2\) for radius 1, from a graph. They did not prove that this family is optimal. Their open problem (ii) in §4 asks whether the minimum-variance cut is still optimal when non-symmetric cuts are allowed. That question concerns the variance, not the smallest piece; the variance version remains open.</p>
-<p>In the sources we searched, we found no proof of the maximum of the smallest piece over arbitrary configurations. The search covered arXiv, MathOverflow, Mathematics Stack Exchange, the survey [4] and work citing Buck and Buck.</p>
+<p>Brown and Godbole [1] assumed that the central triangle is equilateral and centred at the centre of the disk, which leaves a one-parameter family. Within this family they examined the variance, the mean absolute deviation and the smallest piece, and read the largest possible smallest piece, about \(0.2\) for radius 1, from a graph. They did not prove that this family is optimal. Within their family the variance is smallest at the end of the family, where the three lines are diameters at \(60^\circ\) and the central triangle disappears. Their open problem (ii) in §4 asks whether this minimum-variance solution is still optimal when non-symmetric cuts are allowed. That question concerns the variance, not the smallest piece. Section 6 answers it in the affirmative.</p>
+<p>The result of Steiger, Szegedy and Zhao explains why the variance bound is not attained by seven pieces. Equal outer pieces with a central triangle of area \(z > 0\) would have \(\sum A_i^2 = \pi^2((1-z/\pi)^2/6 + (z/\pi)^2)\), which is below \(\pi^2/6\) for small \(z\). For the disk, which is centrally symmetric, such cuts do not exist. For a triangle they do: Steiger, Szegedy and Zhao give a triangle cut into six outer pieces of area \(8/49\) and a central piece of area \(1/49\) of the total, with normalized sum of squares \(55/343 < 1/6\). So the variance theorem depends on the shape of the disk.</p>
+<p>In the sources we searched, we found no proof of the maximum of the smallest piece over arbitrary configurations. The search covered arXiv, MathOverflow, Mathematics Stack Exchange, GitHub (repository and code search), the survey [4] and work citing Buck and Buck. In the same sources we found no proof of the variance statement of Section 6.</p>
 </section>
 
 <section id="notation" class="prose">
@@ -116,7 +119,7 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 
 <h3>Step 3 (moving a corner onto its axis).</h3>
 <p>\(C_i \le W(x_i, t_i)\).</p>
-<p>Use coordinates in which \(b_i\) is the positive horizontal direction, and write \(v_i = (x_i, y_i)\). For each abscissa \(X \ge x_i\), the vertical section of the vertical angle is an interval of length \(2(X - x_i)\tan t_i\) centred at \(y_i\), and the section of \(D\) is an interval centred at \(0\). Of two intervals of fixed lengths, the overlap is largest when their centres coincide, that is, when \(y_i = 0\). Integrating over \(X\) gives the claim.</p>
+<p>Use coordinates in which \(b_i\) is the positive horizontal direction, and write \(v_i = (x_i, y_i)\). For each abscissa \(X \ge x_i\), the vertical section of the vertical angle is an interval of length \(2(X - x_i)\tan t_i\) centred at \(y_i\), and the section of \(D\) is an interval centred at \(0\). Of two intervals of fixed lengths, the overlap is largest when their centres coincide, that is, when \(y_i = 0\). Integrating over \(X\) (Fubini's theorem) gives the claim.</p>
 
 <h3>Step 4 (the wedge area).</h3>
 <p>Put \(H = \sqrt{1 - x^2\sin^2 t}\), \(L = H - x\cos t\) (the distance from the apex to the circle along either ray) and \(\beta = t - \arcsin(x\sin t)\). Then</p>
@@ -152,7 +155,43 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
   <li><code>check_num.py</code> (mpmath, 30 digits) compares the wedge formula with an independent boundary-integral computation and checks its derivatives (maximum error \(4\times10^{-31}\)), evaluates \(f_a''\) on 234 grid points (maximum \(-0.2576\)), and confirms the crossing \(u = 2d\) and the value of \(A^*\).</li>
 </ul>
 <p>The scripts are checks of the computations in the proof, not a substitute for it; the sign of \(f_a''\) follows from its closed form, which is a sum of negative terms.</p>
-<p>The whole theorem is also formalized in Lean 4 with Mathlib (directory <a href="https://github.com/wand125/problem-solving/tree/main/disk-three-lines/lean"><code>lean/</code></a> in the repository). The formalization proves four things: the upper bound, its attainment by the symmetric configuration, the uniqueness of that configuration up to rotation, and the bounds \(0.19631515 &lt; d &lt; 0.19631516\) and \(0.0637440 &lt; A^*/\pi &lt; 0.0637441\). The seven pieces are defined as the regions where the three barycentric coordinates of the triangle have fixed signs. The all-negative pattern is empty, so exactly seven regions remain, and these are the pieces of the cut. Every theorem uses only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>All of Theorem 1 is also formalized in Lean 4 with Mathlib (directory <a href="https://github.com/wand125/problem-solving/tree/main/disk-three-lines/lean"><code>lean/</code></a> in the repository). The formalization proves both sides of the theorem and more: the upper bound (the smallest piece is at most \(A^*\) for every cut), the matching lower bound (the symmetric cut has smallest piece exactly \(A^*\)), the uniqueness of that configuration up to rotation, and the bounds \(0.19631515 &lt; d &lt; 0.19631516\) and \(0.0637440 &lt; A^*/\pi &lt; 0.0637441\). The seven pieces are defined as the regions where the three barycentric coordinates of the triangle have fixed signs. The all-negative pattern is empty, so exactly seven regions remain, and these are the pieces of the cut. The variance theorem of Section 6 is formalized as well (Section 6.5). Every theorem uses only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+</section>
+
+<section id="variance" class="prose">
+<h2>6. The variance (Brown–Godbole (ii))</h2>
+<div class="stmt">
+  <span class="label">Theorem 2.</span>
+  <p>Every cut of the unit disk by three lines into seven pieces satisfies \(\sum_i A_i^2 > \pi^2/6\). The bound is sharp, and a sequence of seven-piece cuts with \(\sum A_i^2 \to \pi^2/6\) must converge to three diameters at \(60^\circ\). Those three diameters cut the disk into six equal sectors, not seven pieces.</p>
+</div>
+<p>The seven areas sum to \(\pi\), so minimizing their variance is the same as minimizing \(\sum A_i^2\). Theorem 2 says that no seven-piece cut, symmetric or not, has smaller variance than the six equal sectors at the end of the family of Brown and Godbole. This answers their question (ii) in the affirmative; the infimum is not attained by any seven-piece cut.</p>
+
+<h3>6.1 Sign moments.</h3>
+<p>Write the triangle as \(\{n_i\cdot x \le h_i\}\) with outer unit normals \(n_i\), and let \(\sigma_i = +1\) on the triangle side of line \(i\) and \(-1\) on the other side. Put \(m_S = \int_D \prod_{k\in S}\sigma_k\) for \(S \subseteq \{1,2,3\}\), \(M = m_1 + m_2 + m_3\) and \(T = |\Delta|\). Two points lie in the same piece exactly when \(\prod_k (1 + \sigma_k(x)\sigma_k(y))/2 = 1\). Integrating over \(D \times D\) gives</p>
+<div class="math-block">\[ \begin{gathered} \sum_i A_i^2 = \frac{\pi^2 + F}{8}, \\ F = \sum_k m_k^2 + \sum_{k&lt;l} m_{kl}^2 + m_{123}^2 \end{gathered} , \]</div>
+<p>so Theorem 2 is the inequality \(F > \pi^2/3\). Counting the signs on each piece gives \(\sum_{k&lt;l} m_{kl} = 4T - \pi\) and \(m_{123} = 4T - M\). With \(\sum m_{kl}^2 \ge (\sum m_{kl})^2/3\) and \(\min_x \{(x - M)^2 + x^2/3\} = M^2/4\), these give, for every seven-piece cut,</p>
+<div class="math-block">\[ \begin{gathered} F - \frac{\pi^2}{3} \ge Q - \frac{8\pi}{3}T, \\ Q = \sum_i m_i^2 + \frac{M^2}{4} \end{gathered}. \]</div>
+<p>A slice of the disk gives \(m_i = f(h_i)\) with \(f(t) = 4\int_0^t \sqrt{1-s^2}\,ds\).</p>
+
+<h3>6.2 Restricting a counterexample.</h3>
+<p>Suppose \(F \le \pi^2/3\), and put \(B = 73/5\). Then \(m_i^2 \le \pi^2/3 < f(1/2)^2\), so \(|h_i| < 1/2\), and since \(f(t)/t\) decreases in \(|t|\), \(\sqrt B \le m_i/h_i \le 4\).</p>
+<p>At a vertex where sides \(i\) and \(j\) meet at angle \(x\), take coordinates \((X, Y)\) of the vertex along and across the bisector. Integrating in polar coordinates about the vertex and projecting onto the normals give</p>
+<div class="math-block">\[ \begin{gathered} m_{ij} = 2x - \pi + 2\sin x\,(X^2 - Y^2), \\ h_i^2 + h_j^2 = (1-\cos x)X^2 + (1+\cos x)Y^2 . \end{gathered} \]</div>
+<p>For \(x \le 32^\circ\), these, together with \(m_{ij}^2 \ge -\tfrac52 m_{ij} - \tfrac{25}{16}\) and \(X^2 \le 1\), give \(m_i^2 + m_j^2 + m_{ij}^2 \ge H(x)\). Here \(H(x) = B(1-\cos x) + \tfrac52 d(x) - \tfrac{25}{16}\) and \(d(x) = \pi - 2x - 2\sin x\), and \(H\) is decreasing.</p>
+<p>Order the angles \(\alpha \le \beta \le \gamma\). Since \(H(26^\circ) > \pi^2/3\), we have \(\alpha > 26^\circ\). If \(\gamma \ge 116^\circ\), then \(\alpha \le 32^\circ\) and \(\beta < 38^\circ\). The pair moment at the \(\beta\)-vertex is then at most \(-d(38^\circ) < 0\), and \(H(32^\circ) + d(38^\circ)^2 > \pi^2/3\). So every angle lies in \((26^\circ, 116^\circ)\).</p>
+
+<h3>6.3 Cauchy–Schwarz.</h3>
+<p>Let \(a_i = \sin\alpha_i\), where \(\alpha_i\) is the angle opposite side \(i\). The sine rule and the area formula give \(T = (\sum_i a_i h_i)^2/(2a_1a_2a_3)\). Put \(c = (\sum_i a_i)/7\) and \(w_i = \sqrt B\, a_i h_i/m_i\), with \(w_i = \sqrt B\, a_i/4\) when \(h_i = 0\). The bounds of 6.2 give \(c \le w_i \le a_i\). Cauchy–Schwarz applied to \(\sqrt B \sum a_i h_i = \sum (w_i - c)m_i + 2c\cdot M/2\) gives \(BT \le QK\), where</p>
+<div class="math-block">\[ \begin{gathered} K = \frac17\sum_i g(\alpha_i), \\ g(x) = \frac{6\cos x - 1}{\sin x} \end{gathered}. \]</div>
+<p>On the region where every angle lies in \([26^\circ, 116^\circ]\), \(\sum g\) is Schur-convex by the Schur–Ostrowski criterion, because \(g'(x) \le g'(y)\) for \(x \le y\) reduces to \(1 + \cos x\cos y \le 6(\cos x + \cos y)\). The point \((26^\circ, 38^\circ, 116^\circ)\) majorizes the whole region, so \(K \le 1.71958\ldots < 1.72\). Since \((8\pi/3)\cdot 1.72 < B\) and \(T > 0\), we get \((8\pi/3)T < Q\), and 6.1 gives \(F > \pi^2/3\), a contradiction.</p>
+
+<h3>6.4 Sharpness.</h3>
+<p>If the lines cut the disk into \(k \le 6\) pieces, Cauchy–Schwarz gives \(\sum A_i^2 \ge \pi^2/k \ge \pi^2/6\). Equality holds only for six equal pieces, that is, three diameters at \(60^\circ\). Moving one of these diameters slightly gives seven-piece cuts with \(\sum A_i^2\) arbitrarily close to \(\pi^2/6\).</p>
+<p>Conversely, take a sequence of seven-piece cuts with \(\sum A_i^2 \to \pi^2/6\). Each line meeting the disk is given by a direction and a distance in \([0, 1]\), so the lines range over a compact set, and by the Bolzano–Weierstrass theorem we may pass to a convergent subsequence. If the limit has a central triangle of positive area, the argument of 6.1–6.3 applies to it, since only \(X^2 \le 1\) was used about the vertices, and gives \(\sum A_i^2 > \pi^2/6\), which is impossible. Otherwise the limit has at most six pieces, and it must be the three diameters at \(60^\circ\).</p>
+
+<h3>6.5 Checking.</h3>
+<p>The repository script <code>check_variance_constants.py</code> verifies the 14 numerical inequalities used above with interval arithmetic at 200 bits. Among them are \(H(26^\circ) > \pi^2/3\), \(H(32^\circ) + d(38^\circ)^2 > \pi^2/3\), \(K(26^\circ, 38^\circ, 116^\circ) < 1.72\) and \((8\pi/3)\cdot 1.72 < B\).</p>
+<p>The Lean formalization proves both parts of Theorem 2: the lower bound \(\sum A_i^2 > \pi^2/6\) for every seven-piece cut (<code>seven_region_variance</code>), and the sharpness of that bound, that is, seven-piece cuts with \(\sum A_i^2 < \pi^2/6 + \varepsilon\) for every \(\varepsilon > 0\) (<code>seven_region_variance_sharp</code>). It uses the same definition of the seven pieces as Section 5, and proves the numerical constants inside Lean. The statement that the limit must be the three diameters (second paragraph of 6.4) is proved in the text only.</p>
 </section>
 
 <section id="refs" class="prose">

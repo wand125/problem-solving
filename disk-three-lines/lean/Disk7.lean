@@ -10,4 +10,5 @@ import Disk7.Signs
 import Disk7.Attain
 import Disk7.Equality
 import Disk7.Numerics
+import Disk7.Variance
 import Disk7.Axioms

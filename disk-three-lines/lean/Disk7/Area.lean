@@ -191,4 +191,8 @@ theorem slice_le_W {x t : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) (ht : t ∈ angles)
     volume (axisWedge x y t ∩ cartDisk) ≤ ENNReal.ofReal (W x t) :=
   (slice_centering hx y t).trans_eq (wedge_disk_volume hx ht)
 
+/-- Integral of the vertical chord length from a circle abscissa to the disk boundary. -/
+theorem integral_disk_chord {t : ℝ} (ht : t ∈ Icc 0 π) :
+    (∫ u in cos t..1, 2 * √(1-u^2)) = t - sin t * cos t := integral_cap ht
+
 end Disk7

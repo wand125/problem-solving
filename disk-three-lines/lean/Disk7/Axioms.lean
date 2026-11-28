@@ -1,5 +1,6 @@
 import Disk7.Equality
 import Disk7.Numerics
+import Disk7.Variance
 
 /-! Kernel dependencies of the public results, in dependency order. -/
 
@@ -98,3 +99,58 @@ import Disk7.Numerics
 #print axioms Disk7.d_bounds
 #print axioms Disk7.Astar_div_pi_bounds_tight
 #print axioms Disk7.Astar_div_pi_bounds
+
+-- Variance of the seven pieces
+#print axioms Disk7.integral_disk_chord
+#print axioms Disk7.triangle_coords_ae_nonzero
+#print axioms Disk7.Variance.seven_sum
+#print axioms Disk7.Variance.moment_table
+#print axioms Disk7.Variance.parseval
+#print axioms Disk7.Variance.parseval_eight
+#print axioms Disk7.Variance.moment_identities
+#print axioms Disk7.Variance.energy_lower
+#print axioms Disk7.Variance.weighted_cauchy
+#print axioms Disk7.Variance.sliceF_integral
+#print axioms Disk7.Variance.sliceF_factor
+#print axioms Disk7.Variance.ratio_abs
+#print axioms Disk7.Variance.ratio_antitone
+#print axioms Disk7.Variance.ratio_zero
+#print axioms Disk7.Variance.ratio_bounds
+#print axioms Disk7.Variance.sliceF_mono
+#print axioms Disk7.Variance.sliceF_abs
+#print axioms Disk7.Variance.sliceF_neg
+#print axioms Disk7.Variance.sliceF_strictMonoOn
+#print axioms Disk7.Variance.sliceF_half
+#print axioms Disk7.Variance.disk_side_area
+#print axioms Disk7.Variance.cycle_sum
+#print axioms Disk7.Variance.vertex_noncollinear
+#print axioms Disk7.Variance.angle_mem
+#print axioms Disk7.Variance.sum_angles
+#print axioms Disk7.Variance.sin_angle_pos
+#print axioms Disk7.Variance.side_pos
+#print axioms Disk7.Variance.cyclic_area
+#print axioms Disk7.Variance.area_sine
+#print axioms Disk7.Variance.area_pos
+#print axioms Disk7.Variance.altitude_pos
+#print axioms Disk7.Variance.displacement
+#print axioms Disk7.Variance.side_normal
+#print axioms Disk7.Variance.offset_abs_le
+#print axioms Disk7.Variance.offset_area
+#print axioms Disk7.Variance.incident_offsets
+#print axioms Disk7.Variance.empty_region
+#print axioms Disk7.Variance.total_area
+#print axioms Disk7.Variance.central_area
+#print axioms Disk7.Variance.single_slice
+#print axioms Disk7.Variance.pair_upper
+#print axioms Disk7.Variance.fixed_offsets
+#print axioms Disk7.Variance.fixed_tan
+#print axioms Disk7.Variance.fixed_vertex
+#print axioms Disk7.Variance.fixed_sines
+#print axioms Disk7.Variance.fixed_K
+#print axioms Disk7.Variance.fixed_product
+#print axioms Disk7.Variance.slope_order
+#print axioms Disk7.Variance.angle_sum_bound
+#print axioms Disk7.Variance.K_identity
+#print axioms Disk7.Variance.energy_strict
+#print axioms Disk7.seven_region_variance
+#print axioms Disk7.seven_region_variance_sharp

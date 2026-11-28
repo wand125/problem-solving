@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The fairest cut of a disk by three lines</title>
-<meta name="description" content="Three lines cut the unit disk into seven pieces; the smallest piece has area at most 3√3 d² ≈ 0.200258, attained only by the symmetric configuration.">
+<meta name="description" content="Three lines cut the unit disk into seven pieces; the smallest piece has area at most 3√3 d² ≈ 0.200258, attained only by the symmetric configuration, and the sum of squared areas exceeds π²/6.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Noto+Serif+JP:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
@@ -32,12 +32,16 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 
 <div class="hero">
 <section class="prose">
-  <h1 class="l" lang="en">The fairest cut of a disk by three lines</h1>
-  <h1 class="l" lang="ja">円板を 3 本の直線で最も公平に切る</h1>
+  <h1 class="l" lang="en">The fairest cut of a disk by three lines: the smallest piece and the variance</h1>
+  <h1 class="l" lang="ja">円板を 3 本の直線で最も公平に切る：最小の片と分散</h1>
+  <p class="byline l" lang="en">Version 2, 28 November 2026</p>
+  <p class="byline l" lang="ja">第 2 版（2026 年 11 月 28 日）</p>
   <p class="lead l" lang="en">Three straight lines whose three intersection points lie inside the unit disk cut it into seven pieces. How large can the smallest piece be?</p>
   <p class="lead l" lang="ja">3 つの交点がどれも単位円板の内部にある 3 本の直線は、円板を 7 片に分ける。最小の片はどこまで大きくできるか。</p>
-  <div class="stmt l" lang="en"><span class="label">Theorem.</span><p>The smallest piece has area at most \(A^* = 3\sqrt3\,d^2 = 0.2002578\ldots\) (that is, \(A^*/\pi = 0.0637440\ldots\)), where \(d = 0.1963151\ldots\) is the root in \((0, 1/2)\) of \(6\sqrt3\,d^2 = 3(\arccos d - d\sqrt{1-d^2}) - \pi\). Equality holds only for the symmetric configuration in the figure.</p></div>
-  <div class="stmt l" lang="ja"><span class="label">定理.</span><p>最小の片の面積は \(A^* = 3\sqrt3\,d^2 = 0.2002578\ldots\)（\(A^*/\pi = 0.0637440\ldots\)）以下である。ここで \(d = 0.1963151\ldots\) は \(6\sqrt3\,d^2 = 3(\arccos d - d\sqrt{1-d^2}) - \pi\) の \((0, 1/2)\) にある根である。等号は図の対称な配置でだけ成り立つ。</p></div>
+  <div class="stmt l" lang="en"><span class="label">Theorem 1.</span><p>The smallest piece has area at most \(A^* = 3\sqrt3\,d^2 = 0.2002578\ldots\) (that is, \(A^*/\pi = 0.0637440\ldots\)), where \(d = 0.1963151\ldots\) is the root in \((0, 1/2)\) of \(6\sqrt3\,d^2 = 3(\arccos d - d\sqrt{1-d^2}) - \pi\). Equality holds only for the symmetric configuration in the figure.</p></div>
+  <div class="stmt l" lang="en"><span class="label">Theorem 2.</span><p>Every seven-piece cut satisfies \(\sum A_i^2 > \pi^2/6\). The bound is sharp and is approached only near three diameters at \(60^\circ\), which give six pieces. So no seven-piece cut has smaller variance than the six equal sectors.</p></div>
+  <div class="stmt l" lang="ja"><span class="label">定理 1.</span><p>最小の片の面積は \(A^* = 3\sqrt3\,d^2 = 0.2002578\ldots\)（\(A^*/\pi = 0.0637440\ldots\)）以下である。ここで \(d = 0.1963151\ldots\) は \(6\sqrt3\,d^2 = 3(\arccos d - d\sqrt{1-d^2}) - \pi\) の \((0, 1/2)\) にある根である。等号は図の対称な配置でだけ成り立つ。</p></div>
+  <div class="stmt l" lang="ja"><span class="label">定理 2.</span><p>7 片の切り方はどれも \(\sum A_i^2 > \pi^2/6\) を満たす。この下界は鋭く、近づくのは \(60^\circ\) ずつの 3 本の直径（6 片になる）の近くだけである。つまり、6 つの等しい扇形より分散の小さい 7 片の切り方はない。</p></div>
 </section>
 <figure class="fig-disk">
   <svg viewBox="0 0 360 360" role="img" aria-labelledby="fig-t-entry" xmlns="http://www.w3.org/2000/svg">
@@ -71,8 +75,10 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
 </div>
 
 <section class="prose">
-  <p class="l" lang="en">Brown and Godbole read this value from a graph within a one-parameter family of symmetric configurations, without a proof that the family is optimal. The proof shows that no configuration does better. It compares each corner piece with a wedge whose apex lies on the bisector, uses the identity \(p = \sum x_i\cos t_i\) for the semiperimeter, and reduces the problem to one variable by a concavity lemma and Jensen's inequality. The symbolic and numerical steps are checked by two short scripts, and the proof is also formalized in Lean 4.</p>
-  <p class="l" lang="ja">Brown と Godbole は、対称な配置の 1 パラメータの族の中でこの値をグラフから読み取っていたが、この族が最適であることの証明はなかった。証明は、どの配置もこれを超えないことを示す。角の片を、頂点が二等分線上にある楔と比べ、半周長の恒等式 \(p = \sum x_i\cos t_i\) を使い、凹性の補題と Jensen の不等式で 1 変数の問題にする。記号計算と数値の部分は短い台本 2 本で確かめられ、証明は Lean 4 でも形式化してある。</p>
+  <p class="l" lang="en">Brown and Godbole read this value from a graph within a one-parameter family of symmetric configurations, without a proof that the family is optimal. The proof shows that no configuration does better. It compares each corner piece with a wedge whose apex lies on the bisector, uses the identity \(p = \sum x_i\cos t_i\) for the semiperimeter, and reduces the problem to one variable by a concavity lemma and Jensen's inequality. The symbolic and numerical steps are checked by two short scripts. Both sides of Theorem 1 are formalized in Lean 4: the upper bound for every cut and the matching value \(A^*\) for the symmetric cut, together with its uniqueness.</p>
+  <p class="l" lang="en">Brown and Godbole also asked (question (ii)) whether the minimum-variance cut of their family remains optimal among all cuts. Theorem 2 answers yes. Its proof writes the sum of squares through sign moments of the three lines, restricts the angles of a hypothetical counterexample to \((26^\circ, 116^\circ)\), and closes with a Cauchy–Schwarz bound. The constants are checked by interval arithmetic. Lean 4 formalizes both the lower bound \(\sum A_i^2 > \pi^2/6\) and its sharpness.</p>
+  <p class="l" lang="ja">Brown と Godbole は、対称な配置の 1 パラメータの族の中でこの値をグラフから読み取っていたが、この族が最適であることの証明はなかった。証明は、どの配置もこれを超えないことを示す。角の片を、頂点が二等分線上にある楔と比べ、半周長の恒等式 \(p = \sum x_i\cos t_i\) を使い、凹性の補題と Jensen の不等式で 1 変数の問題にする。記号計算と数値の部分は短い台本 2 本で確かめられる。定理 1 の両側を Lean 4 で形式化してある。どの配置でも成り立つ上界と、対称な配置でちょうど \(A^*\) になること、その配置の一意性である。</p>
+  <p class="l" lang="ja">Brown と Godbole は、彼らの族で分散を最小にする切り方が、すべての切り方の中でも最適かを問うていた（問い (ii)）。定理 2 はこれに肯定的に答える。証明は、2 乗の和を 3 本の直線の符号のモーメントで書き、反例があるとしたらその角が \((26^\circ, 116^\circ)\) に入ることを示し、Cauchy–Schwarz の評価で閉じる。定数は区間演算で確かめた。下界 \(\sum A_i^2 > \pi^2/6\) と、その下界が鋭いことの両方を Lean 4 で形式化してある。</p>
   <div class="links">
     <a class="btn primary" href="paper.html">Paper (English)</a>
     <a class="btn" href="paper.ja.html" lang="ja">論文（日本語）</a>

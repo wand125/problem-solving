@@ -175,4 +175,8 @@ theorem volume_signRegion_singleton (b : AffineBasis (Fin 3) ℝ Plane) (i : Fin
     simp only [if_neg hji] at hc
     split_ifs at hc <;> linarith
 
+/-- A disk cut can discard all three side lines simultaneously. -/
+theorem triangle_coords_ae_nonzero (b : AffineBasis (Fin 3) ℝ Plane) :
+    ∀ᵐ p ∂volume, ∀ i, b.coord i p ≠ 0 := ae_coord_ne_zero b
+
 end Disk7
