@@ -74,6 +74,10 @@ The two right-hand sides are exactly the corner area and the triangle area of th
   - the sign of f_a'' on a grid;
   - the crossing u = 2d;
   - the value of A*.
+- `lean/` contains a Lean 4 formalization (Lean v4.33.1, Mathlib v4.33.1) of the whole theorem.
+  - It covers the upper bound, its attainment by the symmetric configuration, the uniqueness of that configuration up to rotation, and the bounds 0.19631515 < d < 0.19631516 and 0.0637440 < A*/π < 0.0637441.
+  - Every theorem depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+  - See `lean/README.md` for the statements and how to build.
 
 ## References
 
